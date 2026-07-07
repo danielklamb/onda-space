@@ -1,26 +1,318 @@
 @import "tailwindcss";
 
+/* ─── Onda Space design tokens ─────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Canvas */
+  --canvas: #0a0a0c;
+  --canvas-raised: #121216;
+  --ink: #f2f0ec;
+  --ink-dim: rgba(242, 240, 236, 0.62);
+  --ink-faint: rgba(242, 240, 236, 0.38);
+
+  /* Spectrum (from the brand thesis) */
+  --sp-violet: #7f77dd;
+  --sp-mint: #5dcaa5;
+  --sp-amber: #ef9f27;
+  --sp-rose: #d4537e;
+  --sp-blue: #378add;
+  --sp-ember: #d85a30;
+
+  /* Glass material */
+  --glass-bg: rgba(22, 22, 28, 0.58);
+  --glass-bg-heavy: rgba(16, 16, 20, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-border-focus: rgba(255, 255, 255, 0.18);
+
+  /* Elevation */
+  --shadow-window: 0 18px 60px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-window-focus: 0 28px 90px rgba(0, 0, 0, 0.65), 0 4px 12px rgba(0, 0, 0, 0.45);
+
+  /* Radii */
+  --r-window: 14px;
+  --r-control: 8px;
+
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-serif: var(--font-dm-serif), Georgia, serif;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--canvas);
+  --color-canvas-raised: var(--canvas-raised);
+  --color-ink: var(--ink);
+  --color-ink-dim: var(--ink-dim);
+  --color-ink-faint: var(--ink-faint);
+  --color-sp-violet: var(--sp-violet);
+  --color-sp-mint: var(--sp-mint);
+  --color-sp-amber: var(--sp-amber);
+  --color-sp-rose: var(--sp-rose);
+  --color-sp-blue: var(--sp-blue);
+  --color-sp-ember: var(--sp-ember);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(127, 119, 221, 0.4);
+}
+
+/* ─── Materials ────────────────────────────────────────────── */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(28px) saturate(140%);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-heavy {
+  background: var(--glass-bg-heavy);
+  backdrop-filter: blur(36px) saturate(150%);
+  border: 1px solid var(--glass-border);
+}
+
+.hairline {
+  border: 1px solid var(--glass-border);
+}
+
+/* ─── The living wallpaper ─────────────────────────────────── */
+.desk-wallpaper {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--canvas);
+  overflow: hidden;
+}
+
+.desk-wallpaper::before,
+.desk-wallpaper::after {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(38% 32% at 18% 28%, rgba(127, 119, 221, 0.16), transparent 70%),
+    radial-gradient(30% 30% at 82% 18%, rgba(93, 202, 165, 0.1), transparent 70%),
+    radial-gradient(34% 30% at 74% 78%, rgba(212, 83, 126, 0.12), transparent 70%),
+    radial-gradient(28% 26% at 28% 82%, rgba(55, 138, 221, 0.1), transparent 70%);
+  animation: wallpaper-drift 64s ease-in-out infinite alternate;
+}
+
+.desk-wallpaper::after {
+  background:
+    radial-gradient(26% 24% at 60% 40%, rgba(239, 159, 39, 0.07), transparent 70%),
+    radial-gradient(24% 22% at 40% 60%, rgba(216, 90, 48, 0.06), transparent 70%);
+  animation-duration: 88s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes wallpaper-drift {
+  0% {
+    transform: translate(0%, 0%) scale(1);
+  }
+  50% {
+    transform: translate(4%, -3%) scale(1.06);
+  }
+  100% {
+    transform: translate(-4%, 3%) scale(1.02);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  .desk-wallpaper::before,
+  .desk-wallpaper::after {
+    animation: none;
+  }
+}
+
+/* ─── Spectrum bar (brand mark) ────────────────────────────── */
+.spectrum-bar {
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--sp-violet) 0%,
+    var(--sp-mint) 20%,
+    var(--sp-amber) 40%,
+    var(--sp-rose) 60%,
+    var(--sp-blue) 80%,
+    var(--sp-ember) 100%
+  );
+  opacity: 0.75;
+}
+
+/* ─── Pressable controls ───────────────────────────────────── */
+.pressable {
+  transition:
+    transform 140ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 140ms ease,
+    background 140ms ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.pressable:active {
+  transform: scale(0.965);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--canvas);
+  font-size: 14px;
+  font-weight: 500;
+  position: relative;
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(90deg, var(--sp-violet), var(--sp-rose), var(--sp-amber));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.btn-primary:hover::after {
+  opacity: 1;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--glass-border);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--glass-border-focus);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  color: var(--ink-dim);
+}
+
+.chip:hover {
+  color: var(--ink);
+  border-color: var(--glass-border-focus);
+}
+
+/* ─── Traffic lights ───────────────────────────────────────── */
+.traffic-light {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 0.5px solid rgba(0, 0, 0, 0.25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 120ms ease;
+  padding: 0;
+}
+
+.traffic-light:active {
+  transform: scale(0.88);
+}
+
+.traffic-light svg {
+  opacity: 0;
+  transition: opacity 100ms ease;
+}
+
+.window-titlebar:hover .traffic-light svg {
+  opacity: 0.55;
+}
+
+/* ─── Editorial typography ─────────────────────────────────── */
+.prose-onda {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.prose-onda .eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.prose-onda h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(34px, 6vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+
+.prose-onda h2 {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 1.25rem;
+}
+
+.prose-onda p {
+  font-size: 15.5px;
+  line-height: 1.75;
+  font-weight: 300;
+  color: rgba(242, 240, 236, 0.88);
+  margin-bottom: 1rem;
+}
+
+.prose-onda .pullquote {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-style: italic;
+  line-height: 1.5;
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin: 1.5rem 0;
+  color: var(--ink);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
 }
