@@ -5,6 +5,7 @@ import { create } from "zustand";
 interface EntryTarget {
   slug: string;
   artist: string;
+  title: string;
   accent: string;
   accentB: string;
 }

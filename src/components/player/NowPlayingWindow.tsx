@@ -8,7 +8,7 @@ const fmt = (s: number) =>
   `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
 export function NowPlayingContent() {
-  const { track, isPlaying, currentTime, duration, autoCue } = usePlayer();
+  const { track, isPlaying, currentTime, duration, autoCue, playbackError } = usePlayer();
   const { togglePlay, setAutoCue } = usePlayer();
 
   if (!track) {
@@ -44,8 +44,11 @@ export function NowPlayingContent() {
         )}
         <div className="min-w-0 flex-1">
           <p className="text-[14px] font-medium truncate">{track.title}</p>
-          <p className="text-[12px] text-ink-dim truncate">
-            {track.artist} · {track.album}
+          <p
+            className="text-[12px] truncate"
+            style={playbackError ? { color: "var(--sp-rose)" } : undefined}
+          >
+            {playbackError ?? `${track.artist} · ${track.album}`}
           </p>
         </div>
         <motion.button

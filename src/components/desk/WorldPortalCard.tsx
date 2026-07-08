@@ -15,6 +15,7 @@ export function WorldPortalCard({ world }: { world: World }) {
     startEntry({
       slug: world.slug,
       artist: world.artist,
+      title: world.title,
       accent: world.accent,
       accentB: world.accentB,
     });

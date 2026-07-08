@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { MicroWindow } from "./MicroWindow";
-import { NowPlayingContent } from "@/components/player/NowPlayingWindow";
 
 function TransmissionContent() {
   return (
@@ -29,13 +28,8 @@ export function WindowLayer() {
   if (!mounted) return null;
 
   return (
-    <>
-      <MicroWindow id="player" width={340}>
-        <NowPlayingContent />
-      </MicroWindow>
-      <MicroWindow id="transmission" width={360}>
-        <TransmissionContent />
-      </MicroWindow>
-    </>
+    <MicroWindow id="transmission" width={360}>
+      <TransmissionContent />
+    </MicroWindow>
   );
 }

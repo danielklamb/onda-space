@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useWindows } from "@/lib/windows";
+import { usePlayer } from "@/lib/player";
 
 function Clock() {
   const [now, setNow] = useState<string>("");
@@ -19,7 +19,7 @@ function Clock() {
 }
 
 export function MenuBar() {
-  const openWindow = useWindows((s) => s.openWindow);
+  const setShowBar = usePlayer((s) => s.setShowBar);
 
   return (
     <header className="glass fixed top-0 inset-x-0 z-[500] h-12 flex items-center px-4 gap-1 border-x-0 border-t-0">
@@ -52,9 +52,9 @@ export function MenuBar() {
         Search <span className="chip !py-0 !px-1.5 text-[10px]">⌘K</span>
       </button>
       <button
-        onClick={() => openWindow("player")}
+        onClick={() => setShowBar(true)}
         className="pressable px-2.5 py-1 rounded-md hover:bg-white/[0.06] text-[13px] text-ink-dim hover:text-ink"
-        aria-label="Open Now Playing"
+        aria-label="Show Now Playing bar"
       >
         ♪
       </button>

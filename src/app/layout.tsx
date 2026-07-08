@@ -7,6 +7,7 @@ import { Dock } from "@/components/os/Dock";
 import { AudioEngine } from "@/components/player/AudioEngine";
 import { CommandPalette } from "@/components/os/CommandPalette";
 import { EntryPortal } from "@/components/atmosphere/EntryPortal";
+import { NowPlayingBar } from "@/components/player/NowPlayingBar";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -43,6 +44,7 @@ export default function RootLayout({
         <AudioEngine />
         <CommandPalette />
         <EntryPortal />
+        <NowPlayingBar />
       </body>
     </html>
   );
