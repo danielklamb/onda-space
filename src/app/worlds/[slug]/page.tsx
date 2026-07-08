@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { WORLDS, getWorld } from "@/lib/worlds";
+import { ESSAYS } from "@/lib/essays";
+import { tracksForWorld } from "@/lib/tracks";
+import { CueSection } from "@/components/player/CueSection";
+import { TrackRow } from "@/components/player/TrackRow";
 
 export function generateStaticParams() {
   return WORLDS.map((w) => ({ slug: w.slug }));
@@ -15,6 +19,8 @@ export default async function WorldPage({
   const world = getWorld(slug);
   if (!world) notFound();
 
+  const sections = ESSAYS[slug] ?? [];
+  const tracks = tracksForWorld(slug);
   const others = WORLDS.filter((w) => w.slug !== slug);
 
   return (
@@ -47,42 +53,41 @@ export default async function WorldPage({
         </div>
       </header>
 
-      {/* Essay lede (Phase 1 replaces with full MDX essay + CueTrack) */}
+      {/* Essay with lore soundtrack */}
       <div className="prose-onda pb-4">
         <p className="pullquote">{world.essayLede}</p>
-        <p style={{ color: "var(--ink-faint)" }}>
-          The full {world.artist} world essay arrives in Phase 1 — mythology,
-          scene timeline, aesthetic gallery, and the lore soundtrack that plays
-          as you read.
+        <p className="text-[12px] tracking-[0.14em] uppercase" style={{ color: "var(--ink-faint)" }}>
+          ◉ This essay has a soundtrack — press play on any track and keep the
+          lore-soundtrack toggle on. The music follows your reading.
         </p>
+        {sections.map((s) => (
+          <CueSection key={s.heading} cueTrackId={s.cueTrackId}>
+            <p className="eyebrow" style={{ marginTop: "2.5rem" }}>
+              {world.artist}
+            </p>
+            <h2>{s.heading}</h2>
+            {s.paragraphs.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </CueSection>
+        ))}
       </div>
 
-      {/* Key tracks */}
+      {/* Key tracks — instant play */}
       <section className="max-w-3xl mx-auto py-8">
         <p className="text-[10px] tracking-[0.22em] uppercase text-ink-faint mb-4 pb-3 border-b border-white/[0.08]">
-          Key tracks · instant play coming in Phase 1
+          Key tracks · tap to play instantly
         </p>
         <div className="flex flex-col gap-1.5">
-          {world.keyTracks.map((t, i) => (
-            <div
-              key={t.title}
-              className="pressable glass rounded-xl px-4 py-3 flex items-center gap-4 group"
-            >
-              <span className="text-[11px] text-ink-faint tabular-nums w-4">{i + 1}</span>
-              <div
-                className="size-9 rounded-md shrink-0 hairline flex items-center justify-center text-[11px] opacity-80 group-hover:opacity-100 transition-opacity"
-                style={{
-                  background: `linear-gradient(135deg, ${world.accent}55, ${world.accentB}33)`,
-                }}
-              >
-                ▶
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="text-[14px] font-medium truncate">{t.title}</p>
-                <p className="text-[12px] text-ink-dim truncate">{t.album}</p>
-              </div>
-              <span className="chip">♥</span>
-            </div>
+          {tracks.map((t, i) => (
+            <TrackRow
+              key={t.id ?? t.title}
+              track={t}
+              queue={tracks}
+              index={i}
+              accent={world.accent}
+              accentB={world.accentB}
+            />
           ))}
         </div>
       </section>

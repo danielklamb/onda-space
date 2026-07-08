@@ -73,10 +73,10 @@ export const WORLDS: World[] = [
     essayLede:
       "Yeat didn't get discovered; he was compiled — by TikTok edits, leak channels, and a fanbase that treats unreleased files like scripture. He invented his own vocabulary, put a bell in the mix, and built a mythology (twizzy, tonka, the alien arc) that exists natively in internet time.",
     keyTracks: [
-      { title: "Gët Busy", album: "2 Alivë" },
-      { title: "Monëy so big", album: "Up 2 Më" },
-      { title: "IDGAF", album: "2093" },
+      { title: "Out thë way", album: "Lyfë" },
       { title: "Talk", album: "AftërLyfe" },
+      { title: "If We Being Rëal", album: "2093" },
+      { title: "bigger thën everything", album: "AftërLyfe" },
     ],
   },
 ];

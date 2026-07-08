@@ -1,0 +1,186 @@
+{
+  "daft-punk": [
+    {
+      "id": "daft-punk-digitallove",
+      "title": "Digital Love",
+      "matchedTitle": "Digital Love",
+      "artist": "Daft Punk",
+      "album": "Discovery",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/9a/10/16/9a101659-7e2b-2af5-47ca-2399aa11d41d/mzaf_2308252532029859970.plus.aac.p.m4a",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fd/4a/77/fd4a77db-0ebc-d043-41a2-f32fa1bb0fb4/dj.qrikkdwj.jpg/600x600bb.jpg",
+      "itunesUrl": "https://music.apple.com/us/album/digital-love/697194953?i=697195633&uo=4",
+      "durationMs": 301373
+    },
+    {
+      "id": "daft-punk-somethingaboutus",
+      "title": "Something About Us",
+      "matchedTitle": "Something About Us",
+      "artist": "Daft Punk",
+      "album": "Discovery",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/7b/be/42/7bbe42b9-f4a1-4c5e-b040-6ecdefa3eef6/mzaf_1812693728187480506.plus.aac.p.m4a",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fd/4a/77/fd4a77db-0ebc-d043-41a2-f32fa1bb0fb4/dj.qrikkdwj.jpg/600x600bb.jpg",
+      "itunesUrl": "https://music.apple.com/us/album/something-about-us/697194953?i=697195941&uo=4",
+      "durationMs": 232667
+    },
+    {
+      "id": "daft-punk-touch",
+      "title": "Touch",
+      "matchedTitle": "Touch",
+      "artist": "Daft Punk",
+      "album": "Random Access Memories",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/5e/9c/23/5e9c23a8-51d4-3158-63a9-3c17c17e1aad/mzaf_5833810091814140078.plus.aac.p.m4a",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e8/43/5f/e8435ffa-b6b9-b171-40ab-4ff3959ab661/886443919266.jpg/600x600bb.jpg",
+      "itunesUrl": "https://music.apple.com/us/album/touch/617154241?i=617154364&uo=4",
+      "durationMs": 498962
+    },
+    {
+      "id": "daft-punk-dafunk",
+      "title": "Da Funk",
+      "matchedTitle": "Da Funk",
+      "artist": "Daft Punk",
+      "album": "Homework",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/fe/e7/7e/fee77e8a-cf60-9a8c-13c7-cda7d55841b9/mzaf_404691638546000822.plus.aac.p.m4a",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/34/8d/c7/348dc71c-d75e-9baf-671a-994e9e74b018/dj.pimdxdmf.jpg/600x600bb.jpg",
+      "itunesUrl": "https://music.apple.com/us/album/da-funk/696884422?i=696885792&uo=4",
+      "durationMs": 328680
+    }
+  ],
+  "grateful-dead": [
+    {
+      "id": "grateful-dead-ripple",
+      "title": "Ripple",
+      "matchedTitle": "Ripple",
+      "artist": "Grateful Dead",
+      "album": "American Beauty",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/14/14/a3/1414a3a0-8e2e-42ae-42ec-b5351214722c/mzaf_9997911423361674460.plus.aac.p.m4a",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/f5/27/20/f5272061-2466-6375-c2d1-f20d14be569f/603497920952.jpg/600x600bb.jpg",
+      "itunesUrl": "https://music.apple.com/us/album/ripple/664831661?i=664831854&uo=4",
+      "durationMs": 249734
+    },
+    {
+      "id": "grateful-dead-scarletbegonias",
+      "title": "Scarlet Begonias",
+      "matchedTitle": "Scarlet Begonias",
+      "artist": "Grateful Dead",
+      "album": "The Best of the Grateful Dead",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/c6/07/18/c60718ae-4559-c421-d1af-2f0704eb0c00/mzaf_4552314638165874079.plus.aac.p.m4a",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/6b/ef/f2/6beff2d7-bb49-7dcf-38b6-75a1507d1340/dj.lycloaqa.jpg/600x600bb.jpg",
+      "itunesUrl": "https://music.apple.com/us/album/scarlet-begonias/945504099?i=945504126&uo=4",
+      "durationMs": 259347
+    },
+    {
+      "id": "grateful-dead-boxofrain",
+      "title": "Box of Rain",
+      "matchedTitle": "Box of Rain",
+      "artist": "Grateful Dead",
+      "album": "American Beauty",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5d/df/bc/5ddfbcb7-66a6-de8d-0265-569a4d1a5c0f/mzaf_9405371591331988213.plus.aac.p.m4a",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/f5/27/20/f5272061-2466-6375-c2d1-f20d14be569f/603497920952.jpg/600x600bb.jpg",
+      "itunesUrl": "https://music.apple.com/us/album/box-of-rain/664831661?i=664831837&uo=4",
+      "durationMs": 318920
+    },
+    {
+      "id": "grateful-dead-morningdew",
+      "title": "Morning Dew",
+      "matchedTitle": "Morning Dew",
+      "artist": "Grateful Dead",
+      "album": "Grateful Dead",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/46/0e/60/460e600a-2d4c-0e70-4b5c-5103f7c6f3e6/mzaf_14257821245246229324.plus.aac.p.m4a",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/1e/35/8b/1e358b19-d9fa-3bea-bc6a-ab80386162bd/603497920969.jpg/600x600bb.jpg",
+      "itunesUrl": "https://music.apple.com/us/album/morning-dew/663678672?i=663678945&uo=4",
+      "durationMs": 309307
+    }
+  ],
+  "jungle": [
+    {
+      "id": "jungle-backon74",
+      "title": "Back On 74",
+      "matchedTitle": "Back On 74",
+      "artist": "Jungle",
+      "album": "Volcano",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c8/c2/0b/c8c20b23-8945-3454-d960-6c9909668d1f/mzaf_1164942196076927208.plus.aac.p.m4a",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/d4/7d/e5/d47de508-312e-fbb2-8b5a-78b92645d778/197188308315.jpg/600x600bb.jpg",
+      "itunesUrl": "https://music.apple.com/us/album/back-on-74/1676151993?i=1676152328&uo=4",
+      "durationMs": 209483
+    },
+    {
+      "id": "jungle-busyearnin",
+      "title": "Busy Earnin'",
+      "matchedTitle": "Busy Earnin'",
+      "artist": "Jungle",
+      "album": "Jungle",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4b/14/a8/4b14a896-9a84-bc6b-d1ca-4df6c3d4a698/mzaf_15823456587411599604.plus.aac.p.m4a",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/c1/05/54/c105548a-9e3b-071f-05a8-01bc689c1b37/634904164768.png/600x600bb.jpg",
+      "itunesUrl": "https://music.apple.com/us/album/busy-earnin/872853887?i=872853945&uo=4",
+      "durationMs": 181773
+    },
+    {
+      "id": "jungle-keepmoving",
+      "title": "Keep Moving",
+      "matchedTitle": "Keep Moving",
+      "artist": "Jungle",
+      "album": "Loving In Stereo",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/05/6d/6f/056d6faf-4fde-d221-4437-ee2da3700995/mzaf_6480566883382337631.plus.aac.p.m4a",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/1a/ef/f5/1aeff531-e697-3c07-7eaf-d209563888ad/5056167160984_1.jpg/600x600bb.jpg",
+      "itunesUrl": "https://music.apple.com/us/album/keep-moving/1555318008?i=1555318018&uo=4",
+      "durationMs": 240880
+    },
+    {
+      "id": "jungle-casio",
+      "title": "Casio",
+      "matchedTitle": "Casio",
+      "artist": "Jungle",
+      "album": "For Ever",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/f2/89/a9/f289a9ec-b6c2-e0b0-3425-0900c58019bb/mzaf_9352225104941021489.plus.aac.p.m4a",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8f/74/f7/8f74f7e6-c436-6064-3302-9ac833a0c331/191404092750.png/600x600bb.jpg",
+      "itunesUrl": "https://music.apple.com/us/album/casio/1409552051?i=1409552455&uo=4",
+      "durationMs": 234370
+    }
+  ],
+  "yeat": [
+    {
+      "id": "yeat-outtheway",
+      "title": "Out thë way",
+      "matchedTitle": "Out thë way",
+      "artist": "Yeat",
+      "album": "Lyfë",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/24/09/0f/24090f7b-141c-b54a-0649-26f73b814b11/mzaf_1068095256733065295.plus.aac.p.m4a",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/d9/13/51/d9135192-22e9-7d6f-5b76-5fdf698a4f57/22UMGIM91369.rgb.jpg/600x600bb.jpg",
+      "itunesUrl": "https://music.apple.com/us/album/out-th%C3%AB-way/1645618711?i=1645618723&uo=4",
+      "durationMs": 150242
+    },
+    {
+      "id": "yeat-talk",
+      "title": "Talk",
+      "matchedTitle": "Talk",
+      "artist": "Yeat",
+      "album": "Talk - Single",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/79/5f/13/795f136d-f3ec-5e78-1620-77cbc3bb9c68/mzaf_16563684329324225085.plus.aac.p.m4a",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/5e/a3/76/5ea376b8-22f8-cb45-78f9-287d27ff7cc2/22UMGIM91369.rgb.jpg/600x600bb.jpg",
+      "itunesUrl": "https://music.apple.com/us/album/talk/1645003745?i=1645003749&uo=4",
+      "durationMs": 174857
+    },
+    {
+      "id": "yeat-ifwebeingreal",
+      "title": "If We Being Rëal",
+      "matchedTitle": "If We Being Rëal",
+      "artist": "Yeat",
+      "album": "2093",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3f/c6/8b/3fc68b5c-b568-3062-edc7-c4671bde2d5d/mzaf_13544020400569300085.plus.aac.p.m4a",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/b1/69/86/b169862a-cdb8-6a0a-8359-03e86921f306/24UMGIM13668.rgb.jpg/600x600bb.jpg",
+      "itunesUrl": "https://music.apple.com/us/album/if-we-being-r%C3%ABal/1731057463?i=1731057886&uo=4",
+      "durationMs": 172500
+    },
+    {
+      "id": "yeat-biggertheneverything",
+      "title": "bigger thën everything",
+      "matchedTitle": "bigger thën everything",
+      "artist": "Yeat",
+      "album": "bigger thën everything - Single",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b6/b1/22/b6b122ad-c3fe-c2a4-e303-e9e3411153f7/mzaf_13297656476789321559.plus.aac.p.m4a",
+      "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/14/df/71/14df7114-185f-da10-8358-b799bde94400/23UMGIM86860.rgb.jpg/600x600bb.jpg",
+      "itunesUrl": "https://music.apple.com/us/album/bigger-th%C3%ABn-everything/1700589384?i=1700589385&uo=4",
+      "durationMs": 218264
+    }
+  ]
+}
