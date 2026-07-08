@@ -7,6 +7,7 @@ import { CueSection } from "@/components/player/CueSection";
 import { TrackRow } from "@/components/player/TrackRow";
 import { WorldAtmosphere } from "@/components/atmosphere/WorldAtmosphere";
 import { AtmosphereControls } from "@/components/atmosphere/AtmosphereControls";
+import { WorldHub } from "@/components/hub/WorldHub";
 
 export function generateStaticParams() {
   return WORLDS.map((w) => ({ slug: w.slug }));
@@ -95,6 +96,9 @@ export default async function WorldPage({
           ))}
         </div>
       </section>
+
+      {/* The hub: watch · pulse · merch · follow */}
+      <WorldHub world={world} />
 
       {/* Adjacent worlds */}
       <section className="max-w-3xl mx-auto py-8 pb-16">
