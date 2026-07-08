@@ -9,6 +9,8 @@ import { WorldAtmosphere } from "@/components/atmosphere/WorldAtmosphere";
 import { AtmosphereControls } from "@/components/atmosphere/AtmosphereControls";
 import { WorldHub } from "@/components/hub/WorldHub";
 import { LoreBoard } from "@/components/hub/LoreBoard";
+import { WorldNotes } from "@/components/notes/WorldNotes";
+import { ResonanceButton } from "@/components/resonance/ResonanceButton";
 
 export function generateStaticParams() {
   return WORLDS.map((w) => ({ slug: w.slug }));
@@ -56,6 +58,9 @@ export default async function WorldPage({
             }}
           />
           <AtmosphereControls slug={slug} />
+          <div className="mt-4">
+            <ResonanceButton targetType="world" targetId={slug} accent={world.accent} />
+          </div>
         </div>
       </header>
 
@@ -100,6 +105,9 @@ export default async function WorldPage({
 
       {/* The Lore Board: interactable artifacts of the world */}
       <LoreBoard slug={slug} accent={world.accent} />
+
+      {/* Community notes */}
+      <WorldNotes slug={slug} accent={world.accent} />
 
       {/* The hub: watch · pulse · merch · follow */}
       <WorldHub world={world} />

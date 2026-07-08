@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePlayer } from "@/lib/player";
+import { UserMenu } from "@/components/auth/UserMenu";
 
 function Clock() {
   const [now, setNow] = useState<string>("");
@@ -58,6 +59,7 @@ export function MenuBar() {
       <span className="text-[12px] text-ink-faint px-2">
         <Clock />
       </span>
+      <UserMenu />
     </header>
   );
 }

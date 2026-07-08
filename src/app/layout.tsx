@@ -8,6 +8,7 @@ import { AudioEngine } from "@/components/player/AudioEngine";
 import { CommandPalette } from "@/components/os/CommandPalette";
 import { EntryPortal } from "@/components/atmosphere/EntryPortal";
 import { NowPlayingBar } from "@/components/player/NowPlayingBar";
+import { AuthProvider } from "@/components/auth/AuthProvider";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -36,6 +37,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${dmSans.variable} ${dmSerif.variable} h-full antialiased`}>
       <body className="min-h-full">
+        <AuthProvider>
         <div className="desk-wallpaper" aria-hidden />
         <MenuBar />
         <main className="pt-12 pb-24">{children}</main>
@@ -45,6 +47,7 @@ export default function RootLayout({
         <CommandPalette />
         <EntryPortal />
         <NowPlayingBar />
+        </AuthProvider>
       </body>
     </html>
   );
