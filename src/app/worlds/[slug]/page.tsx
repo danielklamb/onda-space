@@ -8,6 +8,7 @@ import { TrackRow } from "@/components/player/TrackRow";
 import { WorldAtmosphere } from "@/components/atmosphere/WorldAtmosphere";
 import { AtmosphereControls } from "@/components/atmosphere/AtmosphereControls";
 import { WorldHub } from "@/components/hub/WorldHub";
+import { LoreBoard } from "@/components/hub/LoreBoard";
 
 export function generateStaticParams() {
   return WORLDS.map((w) => ({ slug: w.slug }));
@@ -96,6 +97,9 @@ export default async function WorldPage({
           ))}
         </div>
       </section>
+
+      {/* The Lore Board: interactable artifacts of the world */}
+      <LoreBoard slug={slug} accent={world.accent} />
 
       {/* The hub: watch · pulse · merch · follow */}
       <WorldHub world={world} />
