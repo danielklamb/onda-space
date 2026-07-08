@@ -30,7 +30,7 @@ export function MenuBar() {
         Onda
       </Link>
       <nav className="flex items-center gap-0.5 text-[13px] text-ink-dim ml-2">
-        <Link href="/worlds/daft-punk" className="pressable px-2.5 py-1 rounded-md hover:bg-white/[0.06] hover:text-ink">
+        <Link href="/worlds" className="pressable px-2.5 py-1 rounded-md hover:bg-white/[0.06] hover:text-ink">
           Worlds
         </Link>
         <Link href="/frequencies/late-night-thinkers" className="pressable px-2.5 py-1 rounded-md hover:bg-white/[0.06] hover:text-ink">
@@ -38,9 +38,6 @@ export function MenuBar() {
         </Link>
         <Link href="/journal/manifesto" className="pressable px-2.5 py-1 rounded-md hover:bg-white/[0.06] hover:text-ink">
           Journal
-        </Link>
-        <Link href="/system" className="pressable px-2.5 py-1 rounded-md hover:bg-white/[0.06] hover:text-ink">
-          System
         </Link>
       </nav>
       <div className="flex-1" />
