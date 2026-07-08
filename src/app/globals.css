@@ -51,9 +51,14 @@
   --font-serif: var(--font-serif);
 }
 
-html,
-body {
+html {
   background: var(--canvas);
+}
+
+/* body must stay transparent: an opaque body background paints OVER
+   negative-z fixed layers (wallpaper, world atmospheres) */
+body {
+  background: transparent;
   color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -302,6 +307,227 @@ body {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   margin: 1.5rem 0;
   color: var(--ink);
+}
+
+/* ─── World atmospheres ────────────────────────────────────── */
+.atmosphere-mask {
+  mask-image: linear-gradient(to bottom, black 0%, black 50%, transparent 88%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 50%, transparent 88%);
+}
+
+/* Daft Punk — pyramid stage */
+.dp-grid {
+  position: absolute;
+  inset-inline: -40%;
+  top: 32%;
+  height: 60vh;
+  background:
+    repeating-linear-gradient(90deg, rgba(127, 119, 221, 0.45) 0 1px, transparent 1px 70px),
+    repeating-linear-gradient(0deg, rgba(55, 138, 221, 0.38) 0 1px, transparent 1px 46px);
+  transform: perspective(480px) rotateX(64deg);
+  transform-origin: top center;
+  animation: dp-grid-scroll 7s linear infinite;
+  opacity: 0.8;
+}
+@keyframes dp-grid-scroll {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 0 0, 0 92px; }
+}
+.dp-pyramid {
+  filter: drop-shadow(0 0 22px rgba(127, 119, 221, 0.45));
+  animation: dp-pyramid-pulse 4.2s ease-in-out infinite;
+}
+@keyframes dp-pyramid-pulse {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+.dp-beam {
+  position: absolute;
+  top: -12%;
+  width: 3px;
+  height: 68vh;
+  background: linear-gradient(to bottom, rgba(242, 240, 236, 0.5), rgba(127, 119, 221, 0.12) 65%, transparent);
+  transform-origin: top center;
+  animation: dp-beam-sweep 7.8s ease-in-out infinite;
+  mix-blend-mode: screen;
+}
+@keyframes dp-beam-sweep {
+  0%, 100% { transform: rotate(-24deg); opacity: 0.5; }
+  45% { transform: rotate(22deg); opacity: 0.9; }
+  60% { opacity: 0.25; }
+}
+.dp-strobe {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 40% at 50% 20%, rgba(127, 119, 221, 0.16), transparent 70%);
+  animation: dp-strobe-flash 5.6s ease-in-out infinite;
+}
+@keyframes dp-strobe-flash {
+  0%, 88%, 100% { opacity: 0.25; }
+  92% { opacity: 0.85; }
+  94% { opacity: 0.2; }
+  96% { opacity: 0.6; }
+}
+
+/* Grateful Dead — the lot, spinning */
+.gd-spiral {
+  position: absolute;
+  left: 50%;
+  top: 4%;
+  width: 90vmin;
+  height: 90vmin;
+  margin-left: -45vmin;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(239, 159, 39, 0.26),
+    rgba(212, 83, 126, 0.22),
+    rgba(127, 119, 221, 0.22),
+    rgba(93, 202, 165, 0.22),
+    rgba(239, 159, 39, 0.26)
+  );
+  filter: blur(26px);
+  animation: gd-spin 36s linear infinite;
+}
+.gd-spiral-b {
+  width: 58vmin;
+  height: 58vmin;
+  margin-left: -29vmin;
+  top: 12%;
+  animation-direction: reverse;
+  animation-duration: 24s;
+  opacity: 0.8;
+}
+@keyframes gd-spin {
+  to { transform: rotate(360deg); }
+}
+.gd-blob {
+  position: absolute;
+  width: 34vmin;
+  height: 34vmin;
+  border-radius: 50%;
+  filter: blur(18px);
+  animation: gd-melt 19s ease-in-out infinite;
+}
+@keyframes gd-melt {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(4vmin, -3vmin) scale(1.25); }
+  66% { transform: translate(-3vmin, 4vmin) scale(0.85); }
+}
+.gd-orbit {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  animation: gd-spin 11s linear infinite;
+}
+.gd-orbit span {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  opacity: 0.7;
+  box-shadow: 0 0 12px currentColor;
+}
+
+/* Jungle — the room starts moving */
+.jg-sun {
+  position: absolute;
+  left: 50%;
+  top: 9%;
+  width: 26vmin;
+  height: 26vmin;
+  margin-left: -13vmin;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(239, 159, 39, 0.5), rgba(216, 90, 48, 0.25) 55%, transparent 72%);
+  filter: blur(6px);
+  animation: jg-sun-breathe 8s ease-in-out infinite;
+}
+@keyframes jg-sun-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.07); opacity: 1; }
+}
+.jg-crowd {
+  position: absolute;
+  inset-inline: 0;
+  top: 34%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 14px;
+  height: 70px;
+}
+.jg-dancer {
+  width: 12px;
+  border-radius: 6px 6px 3px 3px;
+  background: linear-gradient(to bottom, rgba(93, 202, 165, 0.8), rgba(55, 138, 221, 0.45));
+  animation: jg-dance 1.8s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+@keyframes jg-dance {
+  0%, 100% { transform: scaleY(0.82) rotate(-3deg); }
+  50% { transform: scaleY(1.08) rotate(3deg); }
+}
+
+/* Yeat — the timeline */
+.yt-grid {
+  position: absolute;
+  inset-inline: -30%;
+  top: 30%;
+  height: 55vh;
+  background:
+    repeating-linear-gradient(90deg, rgba(212, 83, 126, 0.42) 0 1px, transparent 1px 60px),
+    repeating-linear-gradient(0deg, rgba(127, 119, 221, 0.36) 0 1px, transparent 1px 40px);
+  transform: perspective(420px) rotateX(58deg) rotate(0.5deg);
+  transform-origin: top center;
+  animation: dp-grid-scroll 4.5s linear infinite;
+  opacity: 0.75;
+}
+.yt-streak {
+  position: absolute;
+  left: -20%;
+  width: 45%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(212, 83, 126, 1), rgba(127, 119, 221, 0.6), transparent);
+  animation: yt-streak-fly 4.2s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+  mix-blend-mode: screen;
+}
+@keyframes yt-streak-fly {
+  0% { transform: translateX(0) scaleX(0.4); opacity: 0; }
+  12% { opacity: 1; }
+  38% { transform: translateX(260%) scaleX(1); opacity: 0; }
+  100% { transform: translateX(260%); opacity: 0; }
+}
+.yt-bell {
+  filter: drop-shadow(0 0 14px rgba(212, 83, 126, 0.5));
+  transform-origin: 50% 8px;
+  animation: yt-bell-swing 3.4s ease-in-out infinite;
+}
+@keyframes yt-bell-swing {
+  0%, 100% { transform: rotate(-7deg); }
+  50% { transform: rotate(7deg); }
+}
+.yt-glyph {
+  position: absolute;
+  bottom: 30%;
+  color: rgba(212, 83, 126, 0.75);
+  animation: yt-glyph-rise 16s linear infinite;
+}
+@keyframes yt-glyph-rise {
+  0% { transform: translateY(38vh); opacity: 0; }
+  12% { opacity: 0.7; }
+  85% { opacity: 0.4; }
+  100% { transform: translateY(-16vh); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dp-grid, .dp-pyramid, .dp-beam, .dp-strobe,
+  .gd-spiral, .gd-blob, .gd-orbit,
+  .jg-sun, .jg-dancer,
+  .yt-grid, .yt-streak, .yt-bell, .yt-glyph {
+    animation: none;
+  }
 }
 
 /* Scrollbar */

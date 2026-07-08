@@ -5,6 +5,8 @@ import { ESSAYS } from "@/lib/essays";
 import { tracksForWorld } from "@/lib/tracks";
 import { CueSection } from "@/components/player/CueSection";
 import { TrackRow } from "@/components/player/TrackRow";
+import { WorldAtmosphere } from "@/components/atmosphere/WorldAtmosphere";
+import { AtmosphereControls } from "@/components/atmosphere/AtmosphereControls";
 
 export function generateStaticParams() {
   return WORLDS.map((w) => ({ slug: w.slug }));
@@ -25,6 +27,7 @@ export default async function WorldPage({
 
   return (
     <article className="px-6">
+      <WorldAtmosphere slug={slug} />
       {/* World hero */}
       <header className="max-w-3xl mx-auto pt-14 pb-10 relative">
         <div
@@ -50,6 +53,7 @@ export default async function WorldPage({
               opacity: 0.8,
             }}
           />
+          <AtmosphereControls slug={slug} />
         </div>
       </header>
 
