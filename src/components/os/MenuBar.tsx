@@ -33,6 +33,9 @@ export function MenuBar() {
         <Link href="/worlds/daft-punk" className="pressable px-2.5 py-1 rounded-md hover:bg-white/[0.06] hover:text-ink">
           Worlds
         </Link>
+        <Link href="/frequencies/late-night-thinkers" className="pressable px-2.5 py-1 rounded-md hover:bg-white/[0.06] hover:text-ink">
+          Frequencies
+        </Link>
         <Link href="/journal/manifesto" className="pressable px-2.5 py-1 rounded-md hover:bg-white/[0.06] hover:text-ink">
           Journal
         </Link>
@@ -41,6 +44,13 @@ export function MenuBar() {
         </Link>
       </nav>
       <div className="flex-1" />
+      <button
+        onClick={() => window.dispatchEvent(new Event("onda:open-palette"))}
+        className="pressable px-2.5 py-1 rounded-md hover:bg-white/[0.06] text-[12px] text-ink-faint hover:text-ink hidden sm:inline-flex items-center gap-1.5"
+        aria-label="Open search"
+      >
+        Search <span className="chip !py-0 !px-1.5 text-[10px]">⌘K</span>
+      </button>
       <button
         onClick={() => openWindow("player")}
         className="pressable px-2.5 py-1 rounded-md hover:bg-white/[0.06] text-[13px] text-ink-dim hover:text-ink"

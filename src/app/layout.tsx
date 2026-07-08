@@ -5,6 +5,7 @@ import { MenuBar } from "@/components/os/MenuBar";
 import { WindowLayer } from "@/components/os/WindowLayer";
 import { Dock } from "@/components/os/Dock";
 import { AudioEngine } from "@/components/player/AudioEngine";
+import { CommandPalette } from "@/components/os/CommandPalette";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -39,6 +40,7 @@ export default function RootLayout({
         <WindowLayer />
         <Dock />
         <AudioEngine />
+        <CommandPalette />
       </body>
     </html>
   );
